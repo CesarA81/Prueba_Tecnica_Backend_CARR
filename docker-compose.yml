@@ -1,0 +1,27 @@
+services:
+  sql-products:
+    image: mcr.microsoft.com/mssql/server:${SQL_IMAGE_TAG}
+    environment: [ACCEPT_EULA=Y, SA_PASSWORD=${SQL_SA_PASSWORD}]
+    ports: ["14333:1433"]
+  sql-inventory:
+    image: mcr.microsoft.com/mssql/server:${SQL_IMAGE_TAG}
+    environment: [ACCEPT_EULA=Y, SA_PASSWORD=${SQL_SA_PASSWORD}]
+    ports: ["14334:1433"]
+  products:
+    build: ./src/ProductsService
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Default=Server=sql-products,1433;Database=productsdb;User Id=sa;Password=${SQL_SA_PASSWORD};TrustServerCertificate=True;
+      - API_KEY=${API_KEY}
+    ports: ["${PRODUCTS_HTTP_PORT}:8080"]
+    depends_on: [sql-products]
+  inventory:
+    build: ./src/InventoryService
+    environment:
+      - ASPNETCORE_URLS=http://+:8081
+      - ConnectionStrings__Default=Server=sql-inventory,1433;Database=inventorydb;User Id=sa;Password=${SQL_SA_PASSWORD};TrustServerCertificate=True;
+      - API_KEY=${API_KEY}
+      - PRODUCT_SERVICE_BASEURL=http://products:8080
+      - PRODUCT_SERVICE_APIKEY=${API_KEY}
+    ports: ["${INVENTORY_HTTP_PORT}:8081"]
+    depends_on: [sql-inventory, products]

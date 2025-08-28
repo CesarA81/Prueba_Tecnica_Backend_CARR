@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Products & Inventory JSON:API (C\u00e9sar)",
+    "_postman_id": "auto",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "apiKey",
+      "value": "local-dev-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "products"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"data\": {\"type\": \"products\", \"attributes\": {\"name\": \"Laptop\", \"price\": 1499.0, \"description\": \"Pro\"}}}"
+        }
+      }
+    },
+    {
+      "name": "Get Product by Id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products/1",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/products",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Set Inventory for Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/inventory/1",
+          "host": [
+            "http://localhost:8081"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"data\": {\"type\": \"inventory\", \"attributes\": {\"quantity\": 10}}}"
+        }
+      }
+    },
+    {
+      "name": "Get Inventory by Product Id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Accept",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/inventory/1",
+          "host": [
+            "http://localhost:8081"
+          ],
+          "path": [
+            "inventory",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Purchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "{{apiKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.api+json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/purchase",
+          "host": [
+            "http://localhost:8081"
+          ],
+          "path": [
+            "purchase"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"data\": {\"type\": \"purchase\", \"attributes\": {\"productId\": 1, \"quantity\": 2}}}"
+        }
+      }
+    }
+  ]
+}
